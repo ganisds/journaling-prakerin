@@ -4,4 +4,5 @@ plugins {
     alias(libs.plugins.kotlin.compose) apply false
     id("com.google.devtools.ksp") version "2.0.0-1.0.23" apply false
     id("androidx.room") version "2.6.1" apply false
+    id("eu.davidea.grabver") version "2.0.3" apply false
 }

@@ -4,28 +4,40 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     id("com.google.devtools.ksp")
     id("androidx.room")
+    id("eu.davidea.grabver")
 }
+
+versioning {
+    major = 0
+    minor = 0
+    patch = 4
+}
+
 android {
     namespace = "com.android.ganisds.jurnal_pkl"
     compileSdk = 35
 
     defaultConfig {
         applicationId = "com.android.ganisds.jurnal_pkl"
-        minSdk = 24
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        minSdk = 21
+        versionCode = versioning.code
+        versionName = versioning.name
     }
 
     buildTypes {
+        debug {
+            isDebuggable = true
+            applicationIdSuffix = "debug"
+        }
+
         release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
+            isDebuggable = false
+            isMinifyEnabled = true
+            applicationIdSuffix = "release"
+//            proguardFiles(
+//                getDefaultProguardFile("proguard-android-optimize.txt"),
+//                "proguard-rules.pro"
+//            )
         }
     }
     compileOptions {
